@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Penjualan Tiket Kereta Api</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eaf7ff;
+    }
+    .container {
+      width: 450px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #00a8f0;
+      color: white;
+    }
+    table {
+      width: 100%;
+    }
+    td {
+      padding: 5px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 5px;
+    }
+    input[type="button"], input[type="reset"] {
+      margin-top: 10px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+    input[type="button"] {
+      background-color: #ff6600;
+    }
+    input[type="reset"] {
+      background-color: #4CAF50;
+    }
+  </style>
+  <script>
+    function proses() {
+      var kota_tujuan = document.form.kota_tujuan.value;
+      var kelas = document.form.kelas.value;
+      var jumlah = parseInt(document.form.jumlah.value);
+
+      var harga_tiket = 0;
+
+      // Harga berdasarkan kota dan kelas
+      if (kota_tujuan === "Bandung") {
+        if (kelas === "ekonomi") harga_tiket = 70000;
+        else if (kelas === "bisnis") harga_tiket = 80000;
+        else if (kelas === "eksekutif") harga_tiket = 90000;
+      } 
+      else if (kota_tujuan === "Jakarta") {
+        if (kelas === "ekonomi") harga_tiket = 100000;
+        else if (kelas === "bisnis") harga_tiket = 150000;
+        else if (kelas === "eksekutif") harga_tiket = 200000;
+      } 
+      else if (kota_tujuan === "Surabaya") {
+        if (kelas === "ekonomi") harga_tiket = 150000;
+        else if (kelas === "bisnis") harga_tiket = 200000;
+        else if (kelas === "eksekutif") harga_tiket = 300000;
+      }
+
+      // Hitung subtotal
+      var sub_total = harga_tiket * jumlah;
+
+      // Diskon jika jumlah tiket > 3
+      var diskon = 0;
+      if (jumlah > 3) {
+        diskon = 0.1 * sub_total;
+      }
+
+      var total_harga = sub_total - diskon;
+
+      // Tampilkan hasil
+      document.form.harga_tiket.value = harga_tiket;
+      document.form.sub_harga_tiket.value = sub_total;
+      document.form.diskon.value = diskon;
+      document.form.total_harga.value = total_harga;
+    }
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <center>
+      <h2>PENJUALAN TIKET KERETA API</h2>
+    </center>
+    <form name="form">
+      <table>
+        <tr>
+          <td>Kota Tujuan</td>
+          <td>
+            <select name="kota_tujuan">
+              <option value="Bandung">Bandung</option>
+              <option value="Jakarta">Jakarta</option>
+              <option value="Surabaya">Surabaya</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>Kelas</td>
+          <td>
+            <input type="radio" name="kelas" value="ekonomi"> Ekonomi
+            <input type="radio" name="kelas" value="bisnis"> Bisnis
+            <input type="radio" name="kelas" value="eksekutif"> Eksekutif
+          </td>
+        </tr>
+        <tr>
+          <td>Jumlah Tiket</td>
+          <td><input type="text" name="jumlah"></td>
+        </tr>
+        <tr><td colspan="2"><hr></td></tr>
+        <tr>
+          <td>Harga Tiket</td>
+          <td><input type="text" name="harga_tiket" readonly></td>
+        </tr>
+        <tr>
+          <td>Sub Total</td>
+          <td><input type="text" name="sub_harga_tiket" readonly></td>
+        </tr>
+        <tr>
+          <td>Diskon</td>
+          <td><input type="text" name="diskon" readonly></td>
+        </tr>
+        <tr>
+          <td>Total Harga</td>
+          <td><input type="text" name="total_harga" readonly></td>
+        </tr>
+      </table>
+      <center>
+        <input type="button" value="Proses" onclick="proses()">
+        <input type="reset" value="Reset">
+      </center>
+    </form>
+  </div>
+</body>
+</html>

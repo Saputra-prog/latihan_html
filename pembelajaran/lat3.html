@@ -1,0 +1,27 @@
+<!-- Misal : 
+Budi memiliki sebidang Tanah 
+panjang 100 meter, lebar 20 meter 
+ingin dijual harga per-meter 500 ribu 
+========
+1.berapa luas tanah pak budi        = 2000M
+2.berapa uang yang akan di terima   = 1 Milyar
+3.berapa total keliling pagar
+4.berapa total biaya pagar -->
+
+<script>
+panjang=100;
+lebar=20;
+luas=panjang * lebar;
+keliling=2*(panjang + lebar);
+kelilingpagar= keliling * 1.5;
+Totalbiaya=kelilingpagar * 50000;
+harga=500000;
+totalharga1=harga * luas;
+totalharga2=harga * keliling;
+document.write("luas = ",luas);
+document.write("<br>keliling = ",keliling);
+document.write("<br>keliling pagar = ",kelilingpagar);
+document.write("<br>biaya pagar = ",Totalbiaya);
+document.write("<br>total harga = ",totalharga1);
+// document.write("<br>total harga pagar = ",totalharga2);
+</script>

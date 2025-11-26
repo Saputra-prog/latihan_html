@@ -1,0 +1,66 @@
+<form name=form>
+    <script>
+          function Proses()
+          {
+            var tugas=document.form.tugas.value;
+            var quiz=document.form.quiz.value;
+            var uts=document.form.uts.value;
+            var uas=document.form.uas.value;
+            var total_nilai=tugas*1+quiz*1+uts*1+uas*1;
+            document.form.total_nilai.value=total_nilai;
+            var rata_rata=total_nilai/4;
+            document.form.rata_rata.value=rata_rata;
+
+            var grade;
+            if (rata_rata >= 90) {
+                grade = "A";
+            } else if (rata_rata >= 80) {
+                grade = "B";
+            } else if (rata_rata >= 70) {
+                grade = "C";
+            } else if (rata_rata >= 60) {
+                grade = "D";
+            } else {
+                grade = "E";
+            }
+            document.form.grade.value=grade;
+
+          }
+    </script>
+  
+<html>
+    <center>
+        <h1>pemrograman nilai</h1>
+        <hr>
+        <table>
+            <tr>
+                <td>Masukkan nama<td>:<input type=text name="nama" size=25>
+            </tr>
+            <tr>
+                <td>tugas<td>:<input type=text name="tugas" size=25>
+            </tr>
+            <tr>
+                <td>quiz<td>:<input type=text name="quiz" size=25>
+            </tr>
+            <tr>
+                <td>uts<td>:<input type=text name="uts" size=25>
+            </tr>
+            <tr>
+                <td>uas<td>:<input type=text name="uas" size=25>
+            </tr>
+            <tr>
+                <td>Total Nilai:<td>:<input type=text name="total_nilai" size=25>
+            </tr>
+            <tr>
+                <td>Rata Rata<td>:<input type=text name="rata_rata" size=25>
+            </tr>
+            <tr>
+                <td>Grade<td>:<input type=text name="grade" size=25>
+            </tr>
+
+        </table>
+        <hr>
+        <input type=button value="Proses" onclick="Proses()">
+        <input type=reset value="Reset">
+    </center>
+</html>

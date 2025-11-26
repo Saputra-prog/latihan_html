@@ -1,0 +1,54 @@
+<form name="form">
+    <script>
+        function proses()
+        {
+            alert("test")
+            var kota_tujuan = document.form.kota_tujuan.value;
+            var kelas = document.form.kelas.value;
+            harga_tiket=0;
+            if (kota_tujuan == bandung)
+            {if(kelas== "ekonomi") harga_tiket=70000;
+            if(kelas== "bisnis") harga_tiket=80000;
+            if(kelas== "eksekutif") harga_tiket=90000;
+        }
+        harga_tiket=0;
+            if (kota_tujuan == jakarta)
+            {if(kelas== "ekonomi") harga_tiket=70000;
+            if(kelas== "bisnis") harga_tiket=80000;
+            if(kelas== "eksekutif") harga_tiket=90000;
+        }
+        harga_tiket=0;
+            if (kota_tujuan == surabaya)
+            {if(kelas== "ekonomi") harga_tiket=70000;
+            if(kelas== "bisnis") harga_tiket=80000;
+            if(kelas== "eksekutif") harga_tiket=90000;
+        }
+        }
+        document.form.sub_harga_tiket.value = sub_harga_tiket;
+    </script>
+
+<html>
+    <center>
+        <h1>Tiket Penjualan kereta api</h1>
+        <hr>
+        <table>
+            <tr><td>KOTA TUJUAN</td>
+        <select name="kota_tujuan"></tr>
+           <option>Bandung</option>
+           <option>Jakarta</option>
+           <option>Surabaya</option>            
+        </select>
+        <tr><td>KELAS:<input type="radio" name="kelas" value="ekonomi">EKONOMI
+        <tr><td>:<input type="radio" name="kelas" value="bisnis">BISNIS
+        <tr><td>:<input type="radio" name="kelas" value="eksekutif">EKSEKUTIF
+        <tr><td>JUMLAH TIKET:<input type="text" name="jumlah" size="2">
+        <tr><td colspan="2"><hr>
+        <tr><td>HARGA TIKET: <input type="text" name="harga_tiket" size="10">
+        <tr><td>SUB TOTAL HARGA TIKET: <input type="text" name="sub_harga_tiket" size="10">
+        
+        </table>
+        <hr>
+        <input type="button" value="Proses" onclick=proses()>
+        <input type="reset" value="reset">
+    </center>
+</html>

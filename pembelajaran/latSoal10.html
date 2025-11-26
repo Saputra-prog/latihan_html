@@ -1,0 +1,37 @@
+<form name=form>
+<script>
+    function proses()
+    {
+   var panjang=document.form.panjang.value;
+   var lebar=document.form.lebar.value;
+   var luas=panjang*lebar;
+   var keliling=2*panjang + 2*lebar;
+   document.form.luas.value=luas;
+   document.form.keliling.value=keliling;
+    }
+</script>
+
+<html>
+    <center>
+    <h1>Program Luas Keliling</h1>
+    <hr>
+    <table>
+        <tr>
+            <td>Panjang<td>:<input type=text name="panjang" size=10>
+        </tr>
+        <tr>
+            <td>Lebar<td>:<input type=text name="lebar" size=10>
+        </tr>
+        <tr><td colspan="2"></td></tr>
+        <tr>
+            <td>Keliling<td>:<input type=text name="keliling" size=10>
+        </tr>
+        <tr>
+            <td>Luas<td>:<input type=text name="luas" size=10>
+        </tr>
+    </table>
+    <input type=button value="Proses" onclick="proses()">
+    <input type=reset value="Reset">
+</center>
+</html>
+

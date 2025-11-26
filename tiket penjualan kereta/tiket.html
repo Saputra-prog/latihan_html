@@ -1,0 +1,54 @@
+<form name=form>
+    <script>
+        function proses()
+        {
+        var kota_tujuan=document.form.kota_tujuan.value;
+        var kelas=document.form.kelas.value;
+        harga_tiket=0;
+        if (kota_tujuan=="BANDUNG")
+           {
+            if(kelas=="EKONOMI") harga_tiket=70000;
+            if(kelas=="BISNIS") harga_tiket=80000;
+            if(kelas=="EKSEKUTIF") harga_tiket=90000;
+            }
+           document.form.harga_tiket.value=harga_tiket;
+
+           var jumlah=document.form.jumlah.value;
+           sub_harga_tiket=jumlah * harga_tiket;
+           document.form.sub_harga_tiket.value=sub_harga_tiket;
+
+           var makan=document.form.checked;
+           harga_fasilitas=0;
+           if(makan) harga_fasilitas=harga_fasilitas+15000;
+
+           document.form.harga_fasilitas.value=harga_fasilitas;
+        }
+    </script>
+<html>
+    <center>
+        <h1>PENJUALAN KERETA API</h1>
+        <hr>
+        <table>
+            <tr><td>KOTA TUJUAN<td>:<select name=kota_tujuan>
+            <option>BANDUNG</option>
+            <option>JAKARTA</option>
+            <option>SURABAYA</option>
+            </select>
+                <tr><td>KELAS<td>:<input type=radio name=kelas value=EKONOMI>EKONOMI
+                <tr><td><td>:<input type=radio name=kelas value=BISNIS>BISNIS
+                <tr><td><td>:<input type=radio name=kelas value=EKSEKUTIF>EKSEKUTIF
+                <tr><td>JUMLAH TIKET<td>:<input type=text name=jumlah size=2>
+            <tr><td colspan=2><hr>
+                <tr><td>FASILITAS TAMBAHAN<td>:<input type=checkbox name=makan>MAKAN
+                <tr><td><td>:<input type=checkbox name=wifi>WIFI
+                <tr><td><td>:<input type=checkbox name=minum>MINUM
+            <tr><td colspan=2><hr>
+                <tr><td>HARGA TIKET<td>:<input type=text name=harga_tiket size=10>
+                <tr><td>SUB TOTAL HARGA TIKET<td>:<input type=text name=sub_harga_tiket size=10>
+            </tr></td>
+            </table>
+            <hr>
+            <input type=button value=proses onclick=proses()>
+            <input type=reset value=reset>
+    </center>
+</html>
